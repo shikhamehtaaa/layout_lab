@@ -1,0 +1,9 @@
+google-adk>=2.15,<3
+google-genai
+streamlit>=1.40
+pydantic>=2
+pandas
+numpy
+matplotlib
+python-dotenv
+pytest

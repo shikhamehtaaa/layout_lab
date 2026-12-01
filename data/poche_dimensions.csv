@@ -1,0 +1,280 @@
+id,name,category,family,width_in,depth_in,shape,height_in,width_mirrors_in,clearance_in,clear_front_in,layer,floats,form
+sofa-72,"Apartment Sofa 72""",Sofas & Seating,Sofa,72,35,rect,,,18,,furniture,,sofa
+sofa-84,"Standard Sofa 84""",Sofas & Seating,Sofa,84,38,rect,,,18,,furniture,,sofa
+sofa-96,"Grand Sofa 96""",Sofas & Seating,Sofa,96,40,rect,,,18,,furniture,,sofa
+loveseat-60,"Loveseat 60""",Sofas & Seating,,60,35,rect,,,18,,furniture,,sofa
+sectional-ch,"Sectional w/ Chaise 96""",Sofas & Seating,Sectional Chaise,96,65,rect,,,18,,furniture,,sectional-ch
+sectional-l,Sectional L 100×100,Sofas & Seating,Sectional L,100,100,rect,,,18,,furniture,,sectional-l
+sleeper-84,"Sleeper Sofa 84""",Sofas & Seating,,84,38,rect,,,18,,furniture,,sofa
+armchair,Armchair,Sofas & Seating,,35,35,rect,,,16,,furniture,,armchair
+accent-chair,Accent Chair,Sofas & Seating,,30,32,rect,,,16,,furniture,,armchair
+recliner-up,Recliner (upright),Sofas & Seating,,35,38,rect,,,12,,furniture,,armchair
+recliner,Recliner (reclined),Sofas & Seating,,35,63,rect,,,12,,furniture,,chaise-lounge
+chaise-lounge,Chaise Lounge,Sofas & Seating,,28,63,rect,,,16,,furniture,,chaise-lounge
+ottoman-30,"Ottoman 30""",Sofas & Seating,,30,20,rect,,,12,,furniture,,box
+pouf-20,"Pouf 20""",Sofas & Seating,,20,20,round,,,10,,furniture,,stool
+bench-48,"Bench 48""",Sofas & Seating,,48,18,rect,,,14,,furniture,,box
+coffee-48,"Coffee Table 48""",Coffee & Side Tables,Coffee Table,48,24,rect,,,14,,furniture,true,table-rect
+coffee-54,"Coffee Table 54""",Coffee & Side Tables,Coffee Table,54,28,rect,,,14,,furniture,true,table-rect
+coffee-rnd-36,"Round Coffee 36""",Coffee & Side Tables,,36,36,round,,,14,,furniture,true,table-round
+side-22,"Side Table 22""",Coffee & Side Tables,,22,22,rect,,,8,,furniture,,table-rect
+side-rnd-20,"Round Side 20""",Coffee & Side Tables,,20,20,round,,,8,,furniture,,table-round
+console-48,"Console Table 48""",Coffee & Side Tables,,48,16,rect,,,10,,furniture,,table-rect
+sofa-table-60,"Sofa Table 60""",Coffee & Side Tables,,60,14,rect,,,10,,furniture,,table-rect
+dining-60,"Dining Table 60"" (4–6)",Dining,Dining Table,60,36,rect,,,36,,furniture,true,table-rect
+dining-72,"Dining Table 72"" (6)",Dining,Dining Table,72,36,rect,,,36,,furniture,true,table-rect
+dining-84,"Dining Table 84"" (6–8)",Dining,Dining Table,84,40,rect,,,36,,furniture,true,table-rect
+dining-96,"Dining Table 96"" (8–10)",Dining,Dining Table,96,42,rect,,,36,,furniture,true,table-rect
+dining-rnd-48,"Round Dining Table 48"" (4)",Dining,Round Dining,48,48,round,,,36,,furniture,true,table-round
+dining-rnd-60,"Round Dining Table 60"" (6–8)",Dining,Round Dining,60,60,round,,,36,,furniture,true,table-round
+bistro-30,"Bistro Table 30""",Dining,,30,30,round,,,24,,furniture,true,table-round
+dining-chair,Dining Chair,Dining,,20,22,rect,,,6,,furniture,,chair
+bar-stool,Bar Stool,Dining,,17,17,round,,,8,,furniture,,stool
+counter-stool,Counter Stool,Dining,,18,18,round,,,8,,furniture,,stool
+buffet-60,"Buffet / Sideboard 60""",Dining,,60,18,rect,,,8,30,furniture,,storage
+bar-cart,Bar Cart,Dining,,30,16,rect,,,10,,furniture,,storage
+bed-twin,Twin Bed 38×75,Bedroom,Bed,38,75,rect,,,24,,furniture,,bed
+bed-twin-xl,Twin XL Bed 38×80,Bedroom,Bed,38,80,rect,,,24,,furniture,,bed
+bed-full,Full Bed 54×75,Bedroom,Bed,54,75,rect,,,24,,furniture,,bed
+bed-queen,Queen Bed 60×80,Bedroom,Bed,60,80,rect,,,30,,furniture,,bed
+bed-king,King Bed 76×80,Bedroom,Bed,76,80,rect,,,30,,furniture,,bed
+bed-cal-king,Cal King Bed 72×84,Bedroom,Bed,72,84,rect,,,30,,furniture,,bed
+bed-toddler,Toddler Bed 30×54,Nursery,,30,54,rect,,,24,,furniture,,bed
+bed-bunk,Bunk Bed 43×80,Bedroom,,43,80,rect,,,30,,furniture,,bed
+crib,Crib 30×55,Nursery,Crib,30,55,rect,,,24,,furniture,,crib
+nightstand,"Nightstand 22""",Bedroom,Nightstand,22,18,rect,,,6,,furniture,,storage
+dresser-60,"Dresser 60"" (6-drawer)",Bedroom,,60,20,rect,,,8,36,furniture,,storage
+chest-36,"Chest 36"" (5-drawer)",Bedroom,,36,20,rect,,,8,30,furniture,,storage
+wardrobe-47,"Wardrobe 47""",Bedroom,,47,23,rect,,,8,30,furniture,,wardrobe
+vanity-40,"Vanity + Stool 40""",Bedroom,,40,30,rect,,,24,,furniture,,vanity
+bed-bench,"End-of-Bed Bench 48""",Bedroom,,48,16,rect,,,14,,furniture,,box
+desk-48,Desk 48×24,Office,Desk,48,24,rect,,,12,36,furniture,,table-rect
+desk-60,Desk 60×30,Office,Desk,60,30,rect,,,12,36,furniture,,table-rect
+desk-72,Exec Desk 72×36,Office,Desk,72,36,rect,,,12,36,furniture,,table-rect
+writing-desk,Writing Desk 42×20,Office,,42,20,rect,,,10,30,furniture,,table-rect
+office-chair,Office Chair,Office,,26,26,rect,,,12,,furniture,,office-chair
+file-cab,File Cabinet (2-drawer),Office,,15,27,rect,,,6,27,furniture,,storage
+credenza-60,"Credenza 60""",Office,,60,20,rect,,,8,24,furniture,,storage
+tv-stand-58,"TV Stand 58""",Media & Music,TV Stand,58,16,rect,,,12,,furniture,,storage
+tv-stand-70,"TV Stand 70""",Media & Music,TV Stand,70,17,rect,,,12,,furniture,,storage
+tv-55,"55"" TV (wall)",Media & Music,TV (wall),48,3,rect,,,0,,furniture,,tv
+tv-65,"65"" TV (wall)",Media & Music,TV (wall),57,3,rect,,,0,,furniture,,tv
+tv-77,"77"" TV (wall)",Media & Music,TV (wall),67,3,rect,,,0,,furniture,,tv
+tv-75,75″ TV (wall),Media & Music,TV (wall),66,3,rect,,,0,,furniture,,tv
+tv-85,"85"" TV (wall)",Media & Music,TV (wall),74,3,rect,,,0,,furniture,,tv
+piano-upright,Upright Piano + Bench,Media & Music,,58,42,rect,,,24,,furniture,,piano-upright
+piano-baby,Baby Grand Piano,Media & Music,,60,72,rect,,,30,,furniture,,piano-grand
+speaker-tower,Tower Speaker,Media & Music,,12,14,rect,,,4,,furniture,,box
+bookcase-36,Bookcase 36×12,Storage,Bookcase,36,12,rect,,,6,24,furniture,,storage
+bookcase-48,Wide Bookcase 48×14,Storage,Bookcase,48,14,rect,,,6,24,furniture,,storage
+cabinet-36,Storage Cabinet 36×18,Storage,,36,18,rect,,,24,,furniture,,storage
+accent-cab,Accent Cabinet 32×15,Storage,,32,15,rect,,,24,,furniture,,storage
+hall-tree,"Hall Tree 40""",Storage,,40,18,rect,,,24,,furniture,,wardrobe
+shoe-cab,"Shoe Cabinet 32""",Storage,,32,10,rect,,,20,,furniture,,storage
+fridge-36,"Refrigerator 36""",Kitchen & Laundry,Refrigerator,36,33,rect,,,6,36,furniture,,fridge
+fridge-cd,"Counter-Depth Fridge 36""",Kitchen & Laundry,Refrigerator,36,27,rect,,,6,36,furniture,,fridge
+range-30,"Range 30""",Kitchen & Laundry,Range,30,26,rect,,,6,36,furniture,,range
+dishwasher,"Dishwasher 24""",Kitchen & Laundry,Dishwasher,24,24,rect,,,6,30,furniture,,appliance-door
+island-72,Kitchen Island 72×39,Kitchen & Laundry,Kitchen Island,72,39,rect,,,42,,furniture,true,island
+washer,"Washer 27""",Kitchen & Laundry,Washer,27,32,rect,,,6,36,furniture,,appliance-door
+dryer,"Dryer 27""",Kitchen & Laundry,Dryer,27,32,rect,,,6,36,furniture,,appliance-door
+wd-stacked,"Stacked W/D 27""",Kitchen & Laundry,,27,33,rect,,,6,36,furniture,,appliance-door
+rug-5x8,Rug 5×8,Rugs,Rug,60,96,rect,,,0,,rug,,rug
+rug-6x9,Rug 6×9,Rugs,Rug,72,108,rect,,,0,,rug,,rug
+rug-8x10,Rug 8×10,Rugs,Rug,96,120,rect,,,0,,rug,,rug
+rug-9x12,Rug 9×12,Rugs,Rug,108,144,rect,,,0,,rug,,rug
+rug-rnd-72,Round Rug 6′,Rugs,,72,72,round,,,0,,rug,,rug
+runner-30x96,Runner 2½×8,Rugs,,30,96,rect,,,0,,rug,,rug
+treadmill,Treadmill 78″,Home Gym,Treadmill,35,78,rect,,,18,78,furniture,,treadmill
+elliptical,Elliptical,Home Gym,,28,65,rect,,,18,36,furniture,,treadmill
+exercise-bike,Exercise Bike,Home Gym,,24,48,rect,,,18,,furniture,,bike
+pool-table-8,Pool Table 8′,Recreation,Pool Table,103,58,rect,,,60,,furniture,true,pool-table
+ping-pong,Ping-Pong Table,Recreation,Table Tennis,108,60,rect,,,60,,furniture,true,pingpong
+pool-table-7,Pool Table 7′,Recreation,Pool Table,92,52,rect,,,24,,furniture,true,pool-table
+pool-table-9,Pool Table 9′,Recreation,Pool Table,115,64,rect,,,24,,furniture,true,pool-table
+bar-pool-7,Bar Box Pool 7′,Recreation,Pool Table,84,48,rect,,,24,,furniture,true,pool-table
+air-hockey-full,Air Hockey Table 84×48,Recreation,Air Hockey,84,48,rect,,,24,,furniture,true,air-hockey
+air-hockey-84,Air Hockey Table 90×51,Recreation,Air Hockey,90,51,rect,,,24,,furniture,true,air-hockey
+foosball-55,Foosball Table 55×30,Recreation,Foosball,55,30,rect,,,24,,furniture,true,foosball
+shuffleboard-9,Shuffleboard 9′,Recreation,Shuffleboard,108,20,rect,,,24,,furniture,true,shuffleboard
+shuffleboard-12,Shuffleboard 12′,Recreation,Shuffleboard,144,20,rect,,,24,,furniture,true,shuffleboard
+shuffleboard-14,Shuffleboard 14′,Recreation,Shuffleboard,168,20,rect,,,24,,furniture,true,shuffleboard
+poker-table,Poker Table 84×44,Recreation,Poker Table,84,44,rect,,,24,,furniture,true,poker-table
+poker-round,"Round Card Table 48""",Recreation,,48,48,round,,,24,,furniture,true,table-round
+arcade-upright,Arcade Cabinet 27×32,Recreation,,27,32,rect,,,24,,furniture,,arcade-cabinet
+pinball,Pinball Machine 29×56,Recreation,,29,56,rect,,,24,,furniture,,arcade-cabinet
+dart-cabinet,Dartboard + Throw Zone 30×96,Recreation,,30,96,rect,,,24,,furniture,,rug
+play-table,Kids Play Table,Recreation,,47,27,rect,,,20,,furniture,true,table-rect
+dog-crate-42,"Dog Crate 42""",Recreation,,42,28,rect,,,6,,furniture,,crate
+holiday-tree,Holiday Tree 7½′,Recreation,,48,48,round,,,12,,furniture,,plant
+floor-plant,Large Floor Plant,Recreation,,20,20,round,,,6,,furniture,,plant
+patio-dining,Patio Dining 72×38,Outdoor & Patio,Patio Dining,72,38,rect,,,36,,furniture,true,table-rect
+patio-rnd-48,"Patio Round 48""",Outdoor & Patio,,48,48,round,,,36,,furniture,true,table-round
+patio-chair,Patio Chair,Outdoor & Patio,,24,26,rect,,,12,,furniture,,chair
+patio-loveseat,"Patio Loveseat 52""",Outdoor & Patio,Outdoor Sofa,52,33,rect,,,18,,furniture,,sofa
+lounge-chair,Outdoor Chaise Lounge 28×78,Outdoor & Patio,,28,78,rect,,,16,,furniture,,lounger
+fire-pit-36,"Fire Pit 36""",Outdoor & Patio,Fire Pit,36,36,round,,,36,,furniture,true,firepit
+grill-52,Grill 52×26,Outdoor & Patio,Gas Grill,52,26,rect,,,36,,furniture,,grill
+sectional-u,"Sectional U 120""",Sofas & Seating,Sectional U,120,72,rect,,,18,,furniture,,sectional-u
+sectional-l2,Sectional L 108×72,Sofas & Seating,Sectional L,108,72,rect,,,18,,furniture,,sectional-l
+sectional-l0,Sectional L 90×90,Sofas & Seating,Sectional L,90,90,rect,,,18,,furniture,,sectional-l
+sectional-l3,Sectional L 118×118,Sofas & Seating,Sectional L,118,118,rect,,,18,,furniture,,sectional-l
+sectional-ch0,"Sectional w/ Chaise 84""",Sofas & Seating,Sectional Chaise,84,62,rect,,,18,,furniture,,sectional-ch
+sectional-ch2,"Sectional w/ Chaise 112""",Sofas & Seating,Sectional Chaise,112,68,rect,,,18,,furniture,,sectional-ch
+sectional-u2,"Sectional U 140""",Sofas & Seating,Sectional U,140,84,rect,,,18,,furniture,,sectional-u
+sectional-curved,"Curved Sectional 110""",Sofas & Seating,Curved Sectional,110,70,rect,,,18,,furniture,,sectional-curved
+sectional-curved2,"Curved Sectional 130""",Sofas & Seating,Curved Sectional,130,75,rect,,,18,,furniture,,sectional-curved
+sectional-pit,Pit Sectional 90×90,Sofas & Seating,Pit Sectional,90,90,rect,,,18,,furniture,,sectional-pit
+sectional-pit2,Pit Sectional 135×90,Sofas & Seating,Pit Sectional,135,90,rect,,,18,,furniture,,sectional-pit
+ottoman-40,"Cocktail Ottoman 40""",Sofas & Seating,,40,40,rect,,,14,,furniture,,box
+dining-48,"Dining Table 48"" (4)",Dining,Dining Table,48,36,rect,,,36,,furniture,true,table-rect
+dining-rnd-54,"Round Dining Table 54"" (6)",Dining,Round Dining,54,54,round,,,36,,furniture,true,table-round
+dining-bench,"Dining Bench 60""",Dining,,60,14,rect,,,20,,furniture,,box
+file-lateral,Lateral File 36×18,Office,,36,18,rect,,,8,24,furniture,,storage
+island-48,Kitchen Island 48×36,Kitchen & Laundry,Kitchen Island,48,36,rect,,,42,,furniture,true,island
+rug-3x5,Rug 3×5,Rugs,Rug,36,60,rect,,,0,,rug,,rug
+door-30,"Door Swing 30""",Openings,Door Swing,30,30,rect,,,0,,furniture,,door-swing
+door-32,"Door Swing 32""",Openings,Door Swing,32,32,rect,,,0,,furniture,,door-swing
+door-36,"Door Swing 36""",Openings,Door Swing,36,36,rect,,,0,,furniture,,door-swing
+hutch-48,China Hutch 48×18,Dining,,48,18,rect,,,36,,furniture,,storage
+daybed,Daybed 41×80,Bedroom,,41,80,rect,,,24,,furniture,,bed
+glider,Nursery Glider / Rocking Chair,Nursery,,30,34,rect,,,16,16,furniture,,armchair
+changing-table,Changing Table 36×19,Nursery,,36,19,rect,,,8,30,furniture,,changing
+mini-crib-38,Mini Crib 24×38,Nursery,Crib,24,38,rect,,,24,,furniture,,crib
+bassinet-33,Bassinet 20×33,Nursery,,20,33,rect,,,18,,furniture,,crib
+playard-40,Playard / Playpen 28×40,Nursery,,28,40,rect,,,24,,furniture,,crib
+murphy-closed,Murphy Bed Queen (closed),Bedroom,,65,16,rect,,,6,87,furniture,,storage
+theater-row-3,Theater Recliners ×3 (reclined),Media & Music,,120,64,rect,,,18,,furniture,,sofa
+chest-freezer,Chest Freezer 44×24,Kitchen & Laundry,Chest Freezer,44,24,rect,,,8,30,furniture,,appliance-door
+fridge-30,"Refrigerator 30""",Kitchen & Laundry,Refrigerator,30,31,rect,,,0,,furniture,,fridge
+fridge-33,"Refrigerator 33""",Kitchen & Laundry,Refrigerator,33,32,rect,,,0,,furniture,,fridge
+fridge-42,"Built-in Fridge 42""",Kitchen & Laundry,Refrigerator,42,26,rect,,,0,,furniture,,fridge
+fridge-48,"Built-in Fridge 48""",Kitchen & Laundry,Refrigerator,48,27,rect,,,0,,furniture,,fridge
+fridge-col24,"Fridge/Freezer Column 24""",Kitchen & Laundry,Refrigerator,24,24,rect,,,0,,furniture,,fridge
+fridge-col30,"Fridge Column 30""",Kitchen & Laundry,Refrigerator,30,24,rect,,,0,,furniture,,fridge
+range-24,"Apartment Range 24""",Kitchen & Laundry,Range,24,25,rect,,,0,,furniture,,range
+range-36,"Pro Range 36""",Kitchen & Laundry,Range,36,27,rect,,,0,,furniture,,range
+range-48,"Pro Range 48""",Kitchen & Laundry,Range,48,29,rect,,,0,,furniture,,range
+wall-oven-30,"Wall Oven 30"" (built-in)",Kitchen & Laundry,,30,24,rect,,,0,,furniture,,appliance-door
+washer-24,"Compact Washer 24""",Kitchen & Laundry,Washer,24,25,rect,,,0,,furniture,,appliance-door
+washer-tl,"Top-Load Washer 28""",Kitchen & Laundry,Washer,28,28,rect,,,0,,furniture,,appliance-door
+dryer-24,"Compact Dryer 24""",Kitchen & Laundry,Dryer,24,25,rect,,,0,,furniture,,appliance-door
+wd-pair,"Washer + Dryer Pair 55""",Kitchen & Laundry,,55,32,rect,,,0,,furniture,,appliance-door
+dishwasher-18,"Compact Dishwasher 18""",Kitchen & Laundry,Dishwasher,18,24,rect,,,0,,furniture,,appliance-door
+chest-freezer-30,Chest Freezer 30×22,Kitchen & Laundry,Chest Freezer,30,22,rect,,,0,,furniture,,appliance-door
+upright-freezer,"Upright Freezer 28""",Kitchen & Laundry,,28,29,rect,,,0,,furniture,,appliance-door
+wine-cooler-15,Wine Cooler 15″,Kitchen & Laundry,Wine Cooler,15,24,rect,,,0,30,furniture,,appliance-door
+wine-cooler-24,Wine Cooler 24″,Kitchen & Laundry,Wine Cooler,24,24,rect,,,0,30,furniture,,appliance-door
+mini-fridge-19,Mini Fridge 19×20,Kitchen & Laundry,,19,20,rect,,,0,24,furniture,,fridge
+microwave-cart-24,Microwave Cart 24×18,Kitchen & Laundry,,24,18,rect,,,6,,furniture,,storage
+utility-sink-24,Utility Sink 24×21,Kitchen & Laundry,,24,21,rect,,,6,30,furniture,,vanity-sink
+foosball,Foosball Table 56×30,Recreation,,56,30,rect,,,24,,furniture,true,foosball
+pub-table-36,"Pub Table 36""",Dining,,36,36,round,,,24,,furniture,true,table-round
+fan-52,"Ceiling Fan 52""",Lighting & Ceiling,Ceiling Fan,52,52,round,,,0,,ceiling,,fan
+fan-44,"Ceiling Fan 44""",Lighting & Ceiling,Ceiling Fan,44,44,round,,,0,,ceiling,,fan
+chand-24,"Chandelier 24""",Lighting & Ceiling,Chandelier,24,24,round,,,0,,ceiling,,chandelier
+chand-30,"Chandelier 30""",Lighting & Ceiling,Chandelier,30,30,round,,,0,,ceiling,,chandelier
+pendant-16,"Pendant 16""",Lighting & Ceiling,Pendant,16,16,round,,,0,,ceiling,,pendant
+pendant-10,"Pendant 10""",Lighting & Ceiling,Pendant,10,10,round,,,0,,ceiling,,pendant
+flush-13,"Flush Mount 13""",Lighting & Ceiling,,13,13,round,,,0,,ceiling,,flushmount
+sconce,Wall Sconce,Lighting & Ceiling,,10,5,rect,,,0,,ceiling,,sconce
+floor-lamp,"Floor Lamp 14""",Lighting & Ceiling,,14,14,round,,,4,,furniture,,stool
+workbench,Workbench 72×24,Storage,,72,24,rect,,,36,,furniture,,table-rect
+tool-chest,Tool Chest 41×18,Storage,,41,18,rect,,,30,,furniture,,storage
+garage-rack,Storage Rack 48×24,Storage,,48,24,rect,,,30,,furniture,,storage
+safe-30,Safe 30×26,Storage,,30,26,rect,,,30,,furniture,,storage
+gun-safe,Large Safe 60×30,Storage,,60,30,rect,,,36,,furniture,,storage
+dog-bed-36,"Dog Bed 36""",Recreation,,36,27,rect,,,6,,rug,,rug
+cat-tree,Cat Tree 24×24,Recreation,,24,24,rect,,,12,,furniture,,plant
+aquarium-55,Aquarium 55gal 48×13,Recreation,,48,13,rect,,,24,,furniture,,storage
+play-kitchen,Play Kitchen 43×12,Recreation,,43,12,rect,,,24,,furniture,,storage
+toy-storage,Toy Organizer 34×13,Recreation,,34,13,rect,,,20,,furniture,,storage
+drum-kit,Drum Kit 60×48,Media & Music,,60,48,rect,,,24,,furniture,,drum-kit
+digital-piano,Digital Piano 52×12,Media & Music,,52,12,rect,,,30,,furniture,,piano-upright
+guitar-rack,Guitar Rack 24×16,Media & Music,,24,16,rect,,,12,,furniture,,box
+printer-stand,Printer Stand 24×20,Office,,24,20,rect,,,20,,furniture,,storage
+coat-rack,"Coat Rack 18""",Storage,,18,18,round,,,12,,furniture,,plant
+hamper,Hamper 22×14,Storage,,22,14,rect,,,6,,furniture,,crate
+hot-tub-84,Hot Tub 84×84,Outdoor & Patio,,84,84,rect,,,24,,furniture,true,pool-table
+porch-swing,Porch Swing 66×26,Outdoor & Patio,Porch Swing,66,26,rect,,,30,,furniture,,sofa
+adirondack,Adirondack Chair,Outdoor & Patio,,31,36,rect,,,16,20,furniture,,armchair
+hammock,Hammock + Stand 110×48,Outdoor & Patio,,110,48,rect,,,24,,furniture,,chaise-lounge
+umbrella-9,Patio Umbrella 9′,Outdoor & Patio,,108,108,round,,,0,,ceiling,,umbrella
+trampoline-14,Trampoline 14′,Outdoor & Patio,,168,168,round,,,36,,furniture,,stool
+playset,Playset 120×120,Outdoor & Patio,,120,120,rect,,,72,,furniture,,crate
+outdoor-sofa-78,Outdoor Sofa 78″,Outdoor & Patio,Outdoor Sofa,78,34,rect,,,18,,furniture,,sofa
+outdoor-loveseat-58,Outdoor Loveseat 58″,Outdoor & Patio,Outdoor Sofa,58,34,rect,,,18,,furniture,,sofa
+patio-dining-60,Patio Dining 60×38,Outdoor & Patio,Patio Dining,60,38,rect,,,36,,furniture,true,table-rect
+grill-56,Gas Grill 56×26,Outdoor & Patio,Gas Grill,56,26,rect,,,36,,furniture,,grill
+grill-30,Compact Grill 30×26,Outdoor & Patio,Gas Grill,30,26,rect,,,36,,furniture,,grill
+fire-pit-44,Fire Pit 44″,Outdoor & Patio,Fire Pit,44,44,round,,,36,,furniture,true,firepit
+fire-table-52,Fire Table 52×32,Outdoor & Patio,,52,32,rect,,,36,,furniture,true,firepit
+porch-swing-52,Porch Swing 52×26,Outdoor & Patio,Porch Swing,52,26,rect,,,30,,furniture,,sofa
+outdoor-bar-cart-34,Outdoor Bar Cart 34×20,Outdoor & Patio,,34,20,rect,,,10,,furniture,,storage
+outdoor-bench-50,Outdoor Bench 50×18,Outdoor & Patio,,50,18,rect,,,14,,furniture,,crate
+custom-box,Custom Box (edit size),Storage,,36,36,rect,,,0,,furniture,,box
+outlet-duplex,Add Duplex Outlet,Electrical Notes,,24,24,round,,,0,,elec,,outlet
+outlet-gfci,Add GFCI Outlet,Electrical Notes,,24,24,round,,,0,,elec,,gfci
+outlet-240,Add 240V Outlet,Electrical Notes,,24,24,round,,,0,,elec,,outlet240
+outlet-floor,Add Floor Outlet,Electrical Notes,,24,24,rect,,,0,,elec,,outlet-floor
+switch-single,Add Switch,Electrical Notes,,22,24,rect,,,0,,elec,,switch
+switch-3way,Add 3-Way Switch,Electrical Notes,,26,24,rect,,,0,,elec,,switch3
+jack-tv,Add TV Jack,Electrical Notes,,24,22,rect,,,0,,elec,,jack-tv
+jack-data,Add Data Jack,Electrical Notes,,24,22,rect,,,0,,elec,,jack-data
+can-6,Add Recessed Can,Electrical Notes,,24,24,round,,,0,,ceiling,,can
+nightstand-18,"Nightstand 18""",Bedroom,Nightstand,18,16,rect,,,24,,furniture,,storage
+nightstand-28,"Nightstand 28""",Bedroom,Nightstand,28,18,rect,,,24,,furniture,,storage
+nightstand-32,"Nightstand 32""",Bedroom,Nightstand,32,19,rect,,,24,,furniture,,storage
+chest-30,"Chest 30"" (3-drawer)",Bedroom,Dresser,30,18,rect,,,30,,furniture,,storage
+dresser-48,"Dresser 48""",Bedroom,Dresser,48,18,rect,,,8,36,furniture,,storage
+dresser-72,"Dresser 72""",Bedroom,Dresser,72,20,rect,,,8,36,furniture,,storage
+tallboy-36,"Tallboy 36"" (5-drawer)",Bedroom,Dresser,36,19,rect,,,30,,furniture,,storage
+bed-daybed,Daybed 75×39,Bedroom,Bed,39,75,rect,,,24,,furniture,,bed
+dining-108,"Dining Table 108"" (10)",Dining,Dining Table,108,44,rect,,,36,,furniture,true,table-rect
+dining-120,"Dining Table 120"" (10–12)",Dining,Dining Table,120,46,rect,,,36,,furniture,true,table-rect
+dining-rnd-42,"Round Dining Table 42"" (2–4)",Dining,Round Dining,42,42,round,,,36,,furniture,true,table-round
+dining-rnd-72,"Round Dining Table 72"" (8–10)",Dining,Round Dining,72,72,round,,,36,,furniture,true,table-round
+dining-bench-60,"Dining Bench 60""",Dining,,60,14,rect,,,18,,furniture,,chair
+island-60,Kitchen Island 60×36,Kitchen & Laundry,Kitchen Island,60,36,rect,,,42,,furniture,true,island
+loveseat-66,"Loveseat 66""",Sofas & Seating,Loveseat,66,38,rect,,,18,,furniture,,sofa
+sleeper-70,"Sleeper Loveseat 70""",Sofas & Seating,Sleeper,70,38,rect,,,18,87,furniture,,sofa
+settee-54,"Settee 54""",Sofas & Seating,,54,30,rect,,,18,,furniture,,sofa
+bookcase-24,"Bookcase 24""",Storage,Bookcase,24,12,rect,,,24,,furniture,,storage
+cube-58,Cube Organizer 58×58 (4×4),Storage,,58,15,rect,,,24,,furniture,,storage
+tv-stand-80,"TV Stand 80""",Media & Music,TV Stand,80,17,rect,,,0,,furniture,,storage
+console-60,"Console Table 60""",Coffee & Side Tables,Console,60,15,rect,,,0,,furniture,,table-rect
+side-rnd-18,"Round Side Table 18""",Coffee & Side Tables,,18,18,round,,,0,,furniture,,table-round
+c-table-18,C-Table 18×14,Coffee & Side Tables,,18,14,rect,,,0,,furniture,,table-rect
+desk-42,Compact Desk 42×24,Office,Desk,42,24,rect,,,0,36,furniture,,table-rect
+bench-entry,"Entry Bench 42""",Storage,,42,16,rect,,,24,,furniture,,chair
+treadmill-compact,Folding Treadmill 64″,Home Gym,Treadmill,28,64,rect,,,0,78,furniture,,treadmill
+rower-96,Rower 96×24 (deployed),Home Gym,Rower,24,96,rect,,,24,,furniture,,rower
+rower-stored,Rower 25×33 (stored upright),Home Gym,Rower,25,33,rect,,,0,,furniture,,crate
+spin-bike,Spin Bike 48×24,Home Gym,,24,48,rect,,,24,,furniture,,bike
+power-rack,Power Rack 48×48,Home Gym,,48,48,rect,,,24,36,furniture,,power-rack
+squat-stand,Squat Stand 48×30,Home Gym,,48,30,rect,,,24,36,furniture,,power-rack
+lifting-platform,Lifting Platform 8×8 + bar zone,Home Gym,,96,96,rect,,,0,,rug,,rug
+bench-flat,Flat Bench 48×19,Home Gym,Weight Bench,19,48,rect,,,24,,furniture,,weight-bench
+bench-adj,Adjustable Bench 52×19,Home Gym,Weight Bench,19,52,rect,,,24,,furniture,,weight-bench
+dumbbell-rack,Dumbbell Rack 48×20,Home Gym,,48,20,rect,,,0,36,furniture,,dumbbell-rack
+plate-tree,Plate Tree 24×24,Home Gym,,24,24,rect,,,18,,furniture,,plate-tree
+functional-trainer,Functional Trainer 65×42,Home Gym,,65,42,rect,,,0,48,furniture,,gym-station
+smith-machine,Smith Machine 80×50,Home Gym,,80,50,rect,,,24,,furniture,,gym-station
+home-gym-station,Home Gym Station 78×48,Home Gym,,78,48,rect,,,0,36,furniture,,gym-station
+yoga-zone,Yoga / Stretch Zone 72×26,Home Gym,,26,72,rect,,,0,,rug,,rug
+dining-rnd-36,"Round Dining Table 36"" (2)",Dining,Round Dining,36,36,round,,,36,,furniture,true,table-round
+vanity-24,Bath Vanity 24″,Bath,Bath Vanity,24,21,rect,,,6,30,furniture,,vanity-sink
+vanity-30,Bath Vanity 30″,Bath,Bath Vanity,30,21,rect,,,6,30,furniture,,vanity-sink
+vanity-36,Bath Vanity 36″,Bath,Bath Vanity,36,21,rect,,,6,30,furniture,,vanity-sink
+vanity-48,Bath Vanity 48″,Bath,Bath Vanity,48,21,rect,,,6,30,furniture,,vanity-sink
+vanity-60,Double Vanity 60″,Bath,Bath Vanity,60,21,rect,,,6,30,furniture,,vanity-sink
+vanity-72,Double Vanity 72″,Bath,Bath Vanity,72,21,rect,,,6,30,furniture,,vanity-sink
+tub-60,Freestanding Tub 60×30,Bath,Tub,60,30,rect,,,18,,furniture,,tub
+tub-clawfoot-66,Clawfoot Tub 66×30,Bath,Tub,66,30,rect,,,18,,furniture,,tub
+linen-cabinet-24,Linen Cabinet 24×18,Bath,,24,18,rect,,,6,24,furniture,,storage
+toilet,Toilet (elongated),Bath,Toilet,20,28,rect,,,5,21,furniture,,toilet
+toilet-round,Toilet (round front),Bath,Toilet,20,26,rect,,,5,21,furniture,,toilet
+shower-32,Shower 32×32,Bath,Shower,32,32,rect,,,0,24,furniture,,shower
+shower-36,Shower 36×36,Bath,Shower,36,36,rect,,,0,24,furniture,,shower
+shower-60,Shower 60×32 (tub alcove),Bath,Shower,60,32,rect,,,0,24,furniture,,shower
+pedestal-sink-24,Pedestal Sink 24″,Bath,Bath Vanity,24,20,rect,,,6,30,furniture,,vanity-sink
