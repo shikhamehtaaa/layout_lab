@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fits: room layout agent</title>
+<style>
+  :root { --bg:#faf8f5; --card:#fff; --ink:#2b2b2b; --muted:#777; --line:#e5e0d8; --accent:#5f7f63; --bad:#b4442f; --warn:#a6772a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 28px 8px; }
+  header h1 { margin:0; font-size:26px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:20px; padding:16px 28px 40px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  h2 { font-size:15px; margin:14px 0 8px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  h2:first-child { margin-top:0; }
+  label { display:block; font-size:13px; margin:6px 0 2px; }
+  input, select, textarea { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+  .row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; }
+  .checks { display:flex; flex-wrap:wrap; gap:6px 12px; }
+  .checks label { display:flex; align-items:center; gap:4px; margin:0; font-size:13px; }
+  .checks input { width:auto; }
+  button { cursor:pointer; border:0; border-radius:6px; padding:9px 14px; font:inherit; }
+  .primary { background:var(--accent); color:#fff; width:100%; margin-top:14px; font-weight:600; }
+  .primary:disabled { opacity:.6; cursor:wait; }
+  .ghost { background:#f0ece6; color:var(--ink); padding:5px 10px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  #owned input, #owned select { padding:4px 6px; font-size:13px; }
+  .result-grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  @media (max-width: 1100px) { .result-grid { grid-template-columns: 1fr; } }
+  img.plan { width:100%; max-width:560px; display:block; }
+  .banner { padding:10px 12px; border-radius:6px; margin-bottom:12px; }
+  .ok { background:#e9f2ea; color:#2f5a33; }
+  .bad { background:#f8e6e2; color:var(--bad); }
+  .warnbox { background:#fbf3e3; color:var(--warn); }
+  .muted { color:var(--muted); font-size:13px; }
+  ul.msgs { margin:6px 0; padding-left:18px; }
+  .total { font-size:20px; font-weight:600; margin:10px 0 2px; }
+  details { margin-top:14px; }
+  pre { white-space:pre-wrap; font-size:12px; background:#f6f4f0; padding:8px; border-radius:6px; }
+  .spinner { display:none; margin-top:10px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Fits</h1>
+  <p>Tell us about your room. We'll plan a layout that actually fits.</p>
+</header>
+
+<main>
+  <!-- ------------------------------------------------ inputs -->
+  <form id="form" class="card">
+    <h2>Room</h2>
+    <div class="row3">
+      <div><label>Width (ft, W→E)</label><input id="width" type="number" step="0.5" min="4" max="50" value="10"></div>
+      <div><label>Length (ft, S→N)</label><input id="length" type="number" step="0.5" min="4" max="50" value="10"></div>
+      <div><label>Ceiling (ft)</label><input id="ceiling" type="number" step="0.5" min="7" max="20" value="12"></div>
+    </div>
+
+    <h2>Door</h2>
+    <div class="row3">
+      <div><label>Wall</label><select id="doorWall"><option>south</option><option>north</option><option>west</option><option>east</option></select></div>
+      <div><label>From corner (in)</label><input id="doorOffset" type="number" min="0" value="6"></div>
+      <div><label>Width (in)</label><input id="doorWidth" type="number" min="24" max="72" value="32"></div>
+    </div>
+
+    <h2>Window</h2>
+    <label class="checks"><label><input id="hasWindow" type="checkbox" checked> Room has a window</label></label>
+    <div class="row">
+      <div><label>Wall</label><select id="winWall"><option>north</option><option>south</option><option>west</option><option>east</option></select></div>
+      <div><label>From corner (in)</label><input id="winOffset" type="number" min="0" value="36"></div>
+      <div><label>Width (in)</label><input id="winWidth" type="number" min="12" value="48"></div>
+      <div><label>Sill height (in)</label><input id="winSill" type="number" min="0" value="30"></div>
+    </div>
+    <button type="button" class="ghost" id="previewBtn" style="margin-top:10px">Preview empty room</button>
+
+    <h2>What do you want?</h2>
+    <div class="checks" id="wants"></div>
+
+    <label>Style</label>
+    <input id="style" placeholder="e.g. warm mid-century, cozy, lots of wood">
+    <label>Budget for new items ($, 0 = no limit)</label>
+    <input id="budget" type="number" min="0" step="50" value="2000">
+
+    <h2>Furniture you already own (inches)</h2>
+    <table id="owned"><thead><tr><th>Name</th><th>Category</th><th>W</th><th>D</th><th>H</th><th></th></tr></thead><tbody></tbody></table>
+    <button type="button" class="ghost" id="addOwned" style="margin-top:6px">+ Add item</button>
+
+    <label style="margin-top:12px">Anything else?</label>
+    <textarea id="notes" rows="2" placeholder="e.g. couch should face the window"></textarea>
+
+    <button type="submit" class="primary" id="goBtn">Design my room</button>
+    <div class="spinner" id="spinner">Measuring, searching and test-fitting furniture… this can take a minute or two.</div>
+  </form>
+
+  <!-- ------------------------------------------------ output -->
+  <section class="card" id="output">
+    <img class="plan" id="previewImg" alt="Floor plan preview">
+    <div id="result"></div>
+  </section>
+</main>
+
+<script>
+const CATEGORIES = ["sofa","armchair","coffee_table","side_table","ottoman","rug","tv_stand","tv",
+                    "bookshelf","floor_lamp","table_lamp","wall_art"];
+const DEFAULT_WANTS = ["sofa","rug","tv_stand","tv","coffee_table"];
+const OWNED_CATS = CATEGORIES.concat(["desk","bed","other"]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// wanted categories checkboxes
+$("wants").innerHTML = CATEGORIES.map(c =>
+  `<label><input type="checkbox" value="${c}" ${DEFAULT_WANTS.includes(c) ? "checked" : ""}> ${c.replace("_"," ")}</label>`).join("");
+
+// owned furniture rows
+function addOwnedRow() {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input class="o-name" placeholder="Bookshelf"></td>
+    <td><select class="o-cat">${OWNED_CATS.map(c => `<option>${c}</option>`).join("")}</select></td>
+    <td><input class="o-w" type="number" min="1"></td><td><input class="o-d" type="number" min="1"></td>
+    <td><input class="o-h" type="number" min="1"></td>
+    <td><button type="button" class="ghost" title="Remove">×</button></td>`;
+  tr.querySelector("button").onclick = () => tr.remove();
+  $("owned").querySelector("tbody").appendChild(tr);
+}
+$("addOwned").onclick = addOwnedRow;
+$("hasWindow").onchange = () => ["winWall","winOffset","winWidth","winSill"].forEach(id => $(id).disabled = !$("hasWindow").checked);
+
+function room() {
+  const openings = [{kind:"door", wall:$("doorWall").value, offset_in:+$("doorOffset").value, width_in:+$("doorWidth").value}];
+  if ($("hasWindow").checked) openings.push({kind:"window", wall:$("winWall").value, offset_in:+$("winOffset").value,
+                                             width_in:+$("winWidth").value, sill_height_in:+$("winSill").value});
+  return {width_in:+$("width").value*12, length_in:+$("length").value*12, ceiling_in:+$("ceiling").value*12, openings};
+}
+
+function request() {
+  const owned = [...$("owned").querySelectorAll("tbody tr")].map(tr => ({
+    name: tr.querySelector(".o-name").value.trim(), category: tr.querySelector(".o-cat").value,
+    width_in: +tr.querySelector(".o-w").value, depth_in: +tr.querySelector(".o-d").value,
+    height_in: +tr.querySelector(".o-h").value,
+  })).filter(o => o.name && o.width_in && o.depth_in && o.height_in);
+  return {
+    room: room(), owned,
+    wants: [...$("wants").querySelectorAll("input:checked")].map(i => i.value),
+    style: $("style").value, budget: +$("budget").value || 0, notes: $("notes").value,
+  };
+}
+
+async function post(url, body) {
+  const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data));
+  return data;
+}
+
+async function preview() {
+  try { $("previewImg").src = (await post("/api/floorplan", room())).image; $("previewImg").style.display = "block"; }
+  catch (e) { $("result").innerHTML = `<div class="banner bad">${esc(e.message)}</div>`; }
+}
+$("previewBtn").onclick = preview;
+
+function list(items, cls) { return items && items.length ? `<ul class="msgs ${cls||""}">${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""; }
+
+function money(it) {
+  if (it.owned) return "owned";
+  if (it.price == null) return "see link";
+  return (it.price_estimated ? "~$" : "$") + Math.round(it.price).toLocaleString() + (it.price_estimated ? " (est.)" : "");
+}
+
+function render(d) {
+  if (d.input_errors && d.input_errors.length) return `<div class="banner bad">Please fix these first:${list(d.input_errors)}</div>`;
+  if (d.blocked_reason) return `<div class="banner bad">I can only help with furnishing a room. (${esc(d.blocked_reason)})</div>`;
+  if (!d.plan) return `<div class="banner bad">The agent didn't return a usable plan. Try again.</div>`;
+
+  const banner = d.ok
+    ? `<div class="banner ok">Layout fits! Passed the fit check in round ${d.rounds}.</div>`
+    : `<div class="banner bad">Couldn't find a layout that passes every check. Showing the closest attempt.${list(d.errors)}</div>`;
+  const rows = (d.items || []).map(it => `<tr><td>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</td>
+      <td>${esc(it.category.replace("_"," "))}</td><td>${esc(it.size)}</td><td>${esc(money(it))}</td></tr>`).join("");
+  const estimated = (d.items || []).some(i => i.price_estimated);
+
+  return `${banner}
+  <div class="result-grid">
+    <div><img class="plan" src="${d.image}" alt="Proposed floor plan"></div>
+    <div>
+      <p>${esc(d.plan.summary)}</p>
+      <table><thead><tr><th>Item</th><th>Category</th><th>Size</th><th>Price</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="total">~$${Math.round(d.total_new_cost || 0).toLocaleString()}</div>
+      <div class="muted">New items total${estimated ? ". Prices are estimates generated for this demo, not real IKEA prices." : ""}</div>
+      ${d.plan.notes ? `<div class="banner warnbox" style="margin-top:12px">${esc(d.plan.notes)}</div>` : ""}
+      ${d.warnings && d.warnings.length ? `<div class="muted" style="margin-top:8px">Heads up:</div>${list(d.warnings)}` : ""}
+    </div>
+  </div>
+  <details><summary>Debug: raw plan and guardrail rejections</summary>
+    <pre>${esc(JSON.stringify({plan:d.plan, rejections:d.rejections}, null, 2))}</pre></details>`;
+}
+
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  $("goBtn").disabled = true; $("spinner").style.display = "block"; $("result").innerHTML = "";
+  try {
+    const d = await post("/api/design", request());
+    $("previewImg").style.display = "none";
+    $("result").innerHTML = render(d);
+  } catch (e) {
+    $("result").innerHTML = `<div class="banner bad">Something went wrong: ${esc(e.message)}</div>`;
+  } finally {
+    $("goBtn").disabled = false; $("spinner").style.display = "none";
+  }
+};
+
+preview();
+</script>
+</body>
+</html>

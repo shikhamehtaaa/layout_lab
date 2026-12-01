@@ -25,7 +25,7 @@ from core.models import DesignPlan
 from .prompts import DESIGNER_PROMPT, FORMATTER_PROMPT
 from .tools import check_layout, get_room_brief, search_catalog
 
-MODEL = os.getenv("MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("MODEL", "gemini-3.8-flash")
 
 
 def input_guardrail(callback_context: CallbackContext, llm_request: LlmRequest) -> Optional[LlmResponse]:

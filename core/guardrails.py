@@ -59,7 +59,7 @@ def classify_request(text: str) -> GuardrailVerdict:
     from google import genai
     from google.genai import types
 
-    model = os.getenv("GUARDRAIL_MODEL", os.getenv("MODEL", "gemini-2.5-flash"))
+    model = os.getenv("GUARDRAIL_MODEL", os.getenv("MODEL", "gemini-3.8-flash"))
     prompt = (
         "You are a guardrail for a room layout and furniture assistant. Decide if the user's "
         "request is about furnishing, decorating or laying out a room. Requests that are off-topic, "

@@ -30,7 +30,8 @@
 ## How it works (code map)
 
 ```
-app.py                 Streamlit UI
+app.py                 FastAPI server (API + serves the page)
+static/index.html      the web page (plain HTML + JS)
 pipeline.py            runs the agent, output guardrail + retry loop
 room_agent/agent.py    ADK agents: designer (tools) -> formatter (structured output)
 room_agent/tools.py    get_room_brief, search_catalog, check_layout
@@ -74,17 +75,18 @@ cp .env.example .env            # fill in your GCP project
 gcloud auth application-default login
 python scripts/build_index.py   # embeds the catalog (re-run when catalog.csv changes)
 pytest -q                       # no API calls needed
-streamlit run app.py
+uvicorn app:app --reload        # then open http://localhost:8000
 ```
 
 Debug the agent on its own with ADK's dev UI: `adk web` from the repo root, then pick `room_agent`.
-(It needs session state set by `pipeline.py`, so use the Streamlit app for full runs.)
+(It needs session state set by `pipeline.py`, so use the web app for full runs.)
 
 ## Deploy to Cloud Run (continuous deployment from GitHub)
 
-1. In the Cloud Console: Cloud Run → Create service → "Continuously deploy from a repository" → connect this repo, build type **Dockerfile**.
-2. Environment variables: `GOOGLE_GENAI_USE_VERTEXAI=TRUE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `MODEL`, `EMBED_MODEL`.
+1. In the Cloud Console: Cloud Run → Create service → "Continuously deploy from a repository" → connect this repo.
+   Build type **Buildpack**, entrypoint `uvicorn app:app --host 0.0.0.0 --port $PORT`
+   (a `Procfile` with the same command is included; the Dockerfile works too).
+2. Environment variables: `GOOGLE_GENAI_USE_VERTEXAI=TRUE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `MODEL`, `GUARDRAIL_MODEL`, `EMBED_MODEL`, `EMBED_DIM=768`.
 3. Give the service's service account the **Vertex AI User** role.
 4. Allow unauthenticated access so graders can open it, and set request timeout to 300s+ (graders wait up to 5 minutes).
-5. Turn on session affinity (Streamlit keeps a websocket per user).
-6. Commit `data/catalog_embeddings.json` so the app doesn't re-embed on startup.
+5. Commit `data/catalog_embeddings.json` so the app doesn't re-embed on startup.
