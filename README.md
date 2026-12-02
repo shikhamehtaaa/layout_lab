@@ -24,69 +24,7 @@ Fits plans a furnished room layout that actually fits. You enter your room's siz
 |---|---|---|
 | Structured output | Tools and Harnesses | `core/models.py` (`DesignPlan`), `room_agent/agent.py` (formatter `output_schema`) |
 | Guardrails | Tools and Harnesses | `core/guardrails.py` (input checks, LLM input classifier, `enforce_plan` output guardrail), `room_agent/agent.py` (`input_guardrail` callback), `pipeline.py` (reject-and-retry loop) |
+| RunContext / State | Tools and Harnesses |	`pipeline.py` (session created with the room, owned items, budget and style as state), `room_agent/tools.py` (tools read and write ToolContext.state)
+| Hooks | Tools and Harnesses | `room_agent/agent.py` (before_model_callback=input_guardrail on the designer, before_agent_callback=skip_if_blocked on the formatter)
 | Hybrid search (RAG) | RAG | `core/catalog.py` (filters + BM25 + embeddings), `scripts/build_index.py` |
 | Generating charts | Text2SQL | `core/render.py` (floor plan) |
-
-## How it works (code map)
-
-```
-app.py                 FastAPI server (API + serves the page)
-static/index.html      the web page (plain HTML + JS)
-pipeline.py            runs the agent, output guardrail + retry loop
-room_agent/agent.py    ADK agents: designer (tools) -> formatter (structured output)
-room_agent/tools.py    get_room_brief, search_catalog, check_layout
-room_agent/prompts.py  instructions
-core/checker.py        deterministic fit checker (overlaps, doors, walkways, ceiling…)
-core/budget.py         design rules of thumb -> max size per category
-core/catalog.py        catalog + hybrid search
-core/render.py         floor plan rendering
-core/guardrails.py     input + output guardrails
-core/standards.py      Poché clearances + standard sizes
-data/catalog.csv       products imported from the IKEA dataset (+ generic TVs)
-data/poche_dimensions.csv  Poché furniture standards
-scripts/import_ikea.py IKEA dataset -> data/catalog.csv
-tests/                 unit tests + a mocked end-to-end agent test (use tests/fixtures)
-```
-
-## Data sources
-
-- **Products:** [IKEA furniture dataset](https://huggingface.co/datasets/T-K-233/ikea-furniture) (snapshot 2026-10-28).
-  Product names, dimensions and links © IKEA; we link to IKEA instead of showing their photos.
-  The dataset has **no prices**, so `scripts/add_synthetic_prices.py` adds **synthetic estimated prices**
-  (category base + size + material premium + seeded jitter). They are marked `price_source=synthetic`
-  and labeled "est." in the UI. Real prices you type in with `price_source=manual` are kept.
-- **Clearances and standard sizes:** [Poché furniture dimensions](https://getpoche.com/data/), CC BY 4.0.
-
-To rebuild the catalog, download only `data/manifest.json` and `data/catalog-0.json` … `catalog-7.json`
-from the IKEA dataset into a folder (e.g. `ikea_raw/`, which is git-ignored), then:
-
-```bash
-python scripts/import_ikea.py ikea_raw
-python scripts/add_synthetic_prices.py
-python scripts/build_index.py
-```
-
-## Run locally
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env            # fill in your GCP project
-gcloud auth application-default login
-python scripts/build_index.py   # embeds the catalog (re-run when catalog.csv changes)
-pytest -q                       # no API calls needed
-uvicorn app:app --reload        # then open http://localhost:8000
-```
-
-Debug the agent on its own with ADK's dev UI: `adk web` from the repo root, then pick `room_agent`.
-(It needs session state set by `pipeline.py`, so use the web app for full runs.)
-
-## Deploy to Cloud Run (continuous deployment from GitHub)
-
-1. In the Cloud Console: Cloud Run → Create service → "Continuously deploy from a repository" → connect this repo.
-   Build type **Buildpack**, entrypoint `uvicorn app:app --host 0.0.0.0 --port $PORT`
-   (a `Procfile` with the same command is included; the Dockerfile works too).
-2. Environment variables: `GOOGLE_GENAI_USE_VERTEXAI=TRUE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `MODEL`, `GUARDRAIL_MODEL`, `EMBED_MODEL`, `EMBED_DIM=768`.
-3. Give the service's service account the **Vertex AI User** role.
-4. Allow unauthenticated access so graders can open it, and set request timeout to 300s+ (graders wait up to 5 minutes).
-5. Commit `data/catalog_embeddings.json` so the app doesn't re-embed on startup.
