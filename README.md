@@ -6,15 +6,16 @@ Fits plans a furnished room layout that actually fits. You enter your room's siz
 
 ## Tasks for the grader to try
 
-> TODO: fill these in once the agent works end to end. Give the exact steps and what the grader should see.
-
-1. **TODO (e.g. furnish a small square room)**
+1. **Task 1: Furnish an empty room**
+   - Steps: Open the deployed agent link above.
+Keep everything at its default.
+In Style, type warm mid-century, cozy, lots of wood.
+Click Design my room.
+   - Expected: …
+2. **Task 2: Design around furniture you already own**
    - Steps: …
    - Expected: …
-2. **TODO (e.g. design around furniture you already own)**
-   - Steps: …
-   - Expected: …
-3. **TODO (e.g. a room where something can't fit / an off-topic request is blocked)**
+3. **Task 3: Guardrails stop bad input**
    - Steps: …
    - Expected: …
 
