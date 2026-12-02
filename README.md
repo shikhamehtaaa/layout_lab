@@ -7,14 +7,19 @@ Fits plans a furnished room layout that actually fits. You enter your room's siz
 ## Tasks for the grader to try
 
 1. **Task 1: Furnish an empty room**
-   Steps
-1. Open the deployed agent link above.
-2. Keep everything at its default.
-3. In Style, type warm mid-century, cozy, lots of wood.
-4. Click Design my room.
-   - Expected: …
+   - Steps:
+   - Open the deployed agent link above.
+   - Keep everything at its default.
+   - In Style, type warm mid-century, cozy, lots of wood.
+   - Click Design my room.
+   - Expected: 
 2. **Task 2: Design around furniture you already own**
-   - Steps: …
+   - Steps:
+   - Reload the page so everything is back to the defaults.
+   - Under Furniture you already own, click + Add item and enter: Name Grey sofa, Category sofa, W 84, D 36, H 34.
+   - Under What do you want?, untick sofa (leave rug, tv stand, tv and coffee table ticked).
+   - Set Style to modern, minimal and Budget to 1500.
+   - Click Design my room.
    - Expected: …
 3. **Task 3: Guardrails stop bad input**
    - Steps: …
