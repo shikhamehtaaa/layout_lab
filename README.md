@@ -1,6 +1,6 @@
 # Fits: a room layout agent
 
-> TODO: one-paragraph description of the project in your own words.
+Fits plans a furnished room layout that actually fits. You enter your room's size, door, window, furniture you already own, what you want, a style and a budget. An AI designer agent searches an IKEA furniture catalog, places each piece on a floor plan in exact inches, and checks the layout with a deterministic fit checker that tests for overlaps, blocked doors and unreachable furniture. Every plan is re-checked by an output guardrail before you see it, and rejected plans are sent back to the agent to fix. You get a floor plan image, a shopping list with links and estimated prices, and warnings.
 
 **Deployed agent:** https://layout-lab-git-28381558149.europe-west1.run.app/#
 
