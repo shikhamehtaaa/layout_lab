@@ -7,10 +7,11 @@ Fits plans a furnished room layout that actually fits. You enter your room's siz
 ## Tasks for the grader to try
 
 1. **Task 1: Furnish an empty room**
-   - Steps: Open the deployed agent link above.
-Keep everything at its default.
-In Style, type warm mid-century, cozy, lots of wood.
-Click Design my room.
+   Steps
+1. Open the deployed agent link above.
+2. Keep everything at its default.
+3. In Style, type warm mid-century, cozy, lots of wood.
+4. Click Design my room.
    - Expected: …
 2. **Task 2: Design around furniture you already own**
    - Steps: …
