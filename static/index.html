@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fits: room layout agent</title>
+<title>RoomWise: room layout agent</title>
+<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light+Two&family=Patrick+Hand&display=swap" rel="stylesheet">
+
 <style>
   :root { --paper:#fbf8f0; --card:rgba(255,253,247,.94); --ink:#303b37; --muted:#7b8179; --line:#d8d8cb; --grid:rgba(106,139,151,.13); --accent:#718c78; --accent-dark:#506b58; --bad:#a95445; --warn:#a27b42; --shadow:0 10px 28px rgba(69,62,47,.08); }
   * { box-sizing:border-box; }
   body { margin:0; color:var(--ink); font:14px/1.55 "Avenir Next",Avenir,"Segoe UI",sans-serif; background-color:var(--paper); background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:24px 24px; }
   header { max-width:1440px; margin:0 auto; padding:36px 34px 18px; }
-  header::before { content:"FITS  /  INTERIOR STUDY"; display:block; margin-bottom:10px; color:var(--accent-dark); font:600 10px/1.4 "Avenir Next",sans-serif; letter-spacing:.22em; }
+  header::before { content:"ROOMWISE  /  INTERIOR STUDY"; display:block; margin-bottom:10px; color:var(--accent-dark); font:600 10px/1.4 "Avenir Next",sans-serif; letter-spacing:.22em; }
   header h1 { margin:0; font:500 clamp(34px,4vw,52px)/1.05 Georgia,"Times New Roman",serif; letter-spacing:-.045em; }
   header p { margin:10px 0 0; max-width:560px; color:var(--muted); font-size:14px; }
   main { display:grid; grid-template-columns:minmax(300px,370px) minmax(0,1fr); gap:24px; max-width:1440px; margin:0 auto; padding:18px 34px 56px; align-items:start; }
@@ -59,12 +61,162 @@
   .spinner { display:none; margin-top:12px; color:var(--muted); font-size:12px; font-style:italic; }
   a { color:var(--accent-dark); text-decoration-color:#aab8a8; text-underline-offset:3px; }
   @media(max-width:520px) { .row3 { grid-template-columns:1fr; } .card { padding:16px; } #output.card { padding:16px; } table { font-size:11px; } }
+
+  /* --- dropdowns: custom chevron with even spacing instead of the native arrow --- */
+  select { appearance:none; -webkit-appearance:none; padding-right:30px; cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23506b58' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 11px center; background-size:10px 6px; }
+  /* --- unit suffixes inside number fields --- */
+  .unit { position:relative; }
+  .unit input { padding-right:28px; }
+  .unit::after { content:attr(data-unit); position:absolute; right:10px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:11px; pointer-events:none; }
+  input[type=number] { -moz-appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  /* --- window toggle --- */
+  .toggle { display:inline-flex; align-items:center; gap:8px; margin:0 0 4px; color:var(--ink); font-size:12px; cursor:pointer; }
+  .toggle input { width:auto; accent-color:var(--accent-dark); }
+  /* --- furniture chips --- */
+  .chip-group { display:grid; grid-template-columns:86px 1fr; gap:8px; align-items:start; padding:7px 0; border-bottom:1px dashed #e4e0d4; }
+  .chip-group:last-child { border-bottom:0; }
+  .chip-group-label { padding-top:6px; color:var(--muted); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+  .chip-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { position:relative; margin:0; cursor:pointer; }
+  .chip input { position:absolute; opacity:0; width:1px; height:1px; }
+  .chip span { display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border:1px solid #d6d9cc; border-radius:999px; background:#fffefb; color:var(--ink); font-size:12px; transition:background .15s,border-color .15s,color .15s; }
+  .chip span::before { content:"+"; color:var(--muted); font-weight:600; }
+  .chip:hover span { border-color:var(--accent); }
+  .chip input:checked + span { background:var(--accent-dark); border-color:var(--accent-dark); color:#fffdf8; }
+  .chip input:checked + span::before { content:"✓"; color:#fffdf8; }
+  .chip input:focus-visible + span { box-shadow:0 0 0 3px rgba(113,140,120,.25); }
+  .owned-row { display:grid; grid-template-columns:1fr 1fr 30px; gap:6px; padding:10px 0; border-bottom:1px dashed #e4e0d4; }
+  .owned-row .dims { grid-column:1 / 3; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .owned-row input, .owned-row select { padding:7px 8px; font-size:12px; }
+  .owned-row .unit input { padding-right:26px; }
+  .owned-row .remove { grid-row:1; grid-column:3; padding:0; height:32px; }
+  .empty-note { margin:4px 0 0; color:var(--muted); font-size:12px; font-style:italic; }
+  /* --- loading button: a fill that grows left to right --- */
+  .primary { position:relative; overflow:hidden; }
+  .primary .btn-label { position:relative; z-index:1; }
+  .primary .btn-fill { position:absolute; left:0; top:0; bottom:0; width:0; z-index:0; transition:width .25s linear;
+    background:repeating-linear-gradient(-45deg,#a9bfac 0 10px,#b6c9b8 10px 20px); background-size:28px 28px; }
+  .primary.loading, .primary.loading:hover { background:#e7ece4; color:#2f4436; cursor:wait; transform:none; opacity:1; }
+  .primary.loading .btn-fill { animation:stripes 1s linear infinite; }
+  .primary.loading .btn-label { text-transform:none; letter-spacing:.02em; }
+  @keyframes stripes { from { background-position:0 0; } to { background-position:28px 0; } }
+  @media (prefers-reduced-motion: reduce) { .primary.loading .btn-fill { animation:none; } }
+  .spinner { text-align:center; font-style:normal; }
+
+  /* ================= sketchbook theme ================= */
+  /* Architects Daughter by Kimberly Geswein, SIL Open Font License (static/fonts/ArchitectsDaughter-OFL.txt) */
+  @font-face { font-family:"Architects Daughter"; src:url("/static/fonts/ArchitectsDaughter.woff2") format("woff2"); font-display:swap; }
+  :root { --hand:"Patrick Hand","Architects Daughter",cursive; --pencil:#3a4641; --tape:rgba(214,196,140,.55); }
+  body {
+    background-image:
+      linear-gradient(rgba(106,139,151,.24) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(106,139,151,.24) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  }
+  header { position:relative; }
+  header::before { font-family:var(--hand); font-size:12px; letter-spacing:.18em; }
+  header h1 { font-family:var(--hand); font-weight:400; letter-spacing:.01em; font-size:clamp(44px,5vw,64px); color:var(--pencil); }
+  header p { font-family:var(--hand); font-size:16px; color:#5f6a63; }
+  .dimline { display:block; width:260px; height:22px; margin-top:6px; }
+  .header-doodle { position:absolute; right:40px; bottom:4px; width:330px; height:130px; opacity:.9; }
+  @media(max-width:900px) { .header-doodle { display:none; } }
+
+  /* cards: no box border, a wobbly pencil outline + washi tape */
+  .card { border:0; border-radius:0; background:rgba(255,253,247,.9); box-shadow:2px 3px 0 rgba(58,70,65,.08); }
+  #form.card { border-top:0; }
+  .card::before { content:""; position:absolute; inset:-1px; border:2px solid var(--pencil); border-radius:4px 7px 5px 6px;
+    filter:url(#rough); pointer-events:none; }
+  .card::after { content:""; position:absolute; top:-12px; left:38%; width:96px; height:24px; background:var(--tape);
+    transform:rotate(-3deg); box-shadow:0 1px 2px rgba(0,0,0,.06); pointer-events:none; }
+  #output.card::after { left:auto; right:28px; transform:rotate(4deg); }
+
+  /* section headings: handwritten with a squiggle instead of a straight rule */
+  h2 { font-family:var(--hand); font-size:14px; font-weight:400; letter-spacing:.06em; color:var(--accent-dark); }
+  h2::after { height:8px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 4 Q5 1 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23b9c2b3' stroke-width='1.3'/%3E%3C/svg%3E") repeat-x center/40px 8px; }
+  label, .chip-group-label, .toggle { font-family:var(--hand); font-size:13px; letter-spacing:.02em; color:#4f5a54; }
+  .chip-group-label { font-size:11px; letter-spacing:.08em; }
+
+  /* inputs: hand-cut corners, slightly uneven ink */
+  input, select, textarea { border:1.4px solid #8f998f; border-radius:3px 7px 4px 6px / 6px 3px 7px 4px; background-color:#fffefa; }
+  input:focus, select:focus, textarea:focus { border-color:var(--pencil); box-shadow:2px 2px 0 rgba(113,140,120,.25); }
+
+  /* chips: marker highlight when selected */
+  .chip span { font-family:var(--hand); font-size:14px; border:1.4px solid #8f998f; border-radius:14px 9px 13px 10px / 10px 14px 9px 13px; padding:3px 11px; }
+  .chip input:checked + span { color:var(--pencil); border-color:var(--pencil); background:linear-gradient(transparent 18%, #cfe0b9 18%, #cfe0b9 82%, transparent 82%); }
+  .chip input:checked + span::before { color:var(--accent-dark); }
+
+  /* buttons */
+  button { font-family:var(--hand); font-weight:400; }
+  .ghost { border:1.4px solid #8f998f; border-radius:4px 8px 5px 7px; font-size:13px; background:#fbfaf3; }
+  .primary { font-size:16px; letter-spacing:.12em; border-radius:5px 9px 6px 8px / 8px 5px 9px 6px; box-shadow:3px 3px 0 rgba(58,70,65,.18); }
+  .primary:active { transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(58,70,65,.18); }
+  .primary .btn-fill { background:repeating-linear-gradient(-45deg, #7f9a85 0 2px, transparent 2px 7px), #c9d7c6; }
+  .primary.loading, .primary.loading:hover { background:#f3f1e6; border:1.4px dashed #8f998f; }
+  .spinner { font-family:var(--hand); font-size:13px; }
+
+  /* results */
+  .total { font-family:var(--hand); }
+  th { font-family:var(--hand); font-size:12px; letter-spacing:.06em; }
+  .banner { font-family:var(--hand); font-size:14px; border-left-width:0; border:1.4px solid currentColor; border-radius:4px 9px 5px 8px; }
+  img.plan { border:0; box-shadow:none; background:transparent; }
+  .titleblock { margin:14px 0 0 auto; width:max-content; padding:6px 10px; border:1.4px solid var(--pencil);
+    font:12px/1.5 var(--hand); letter-spacing:.1em; color:var(--pencil); }
+
+    /* ================= sketch theme for the results ================= */
+  img.plan { mix-blend-mode:multiply; padding:0; }            /* white plot background disappears into the paper */
+  #previewImg { mix-blend-mode:multiply; }
+  .result-grid > div:last-child > p:first-child { font-family:var(--hand); font-size:19px; line-height:1.45; color:var(--pencil); }
+  #result table { font-size:13px; }
+  #result th, #result td { border-bottom:1.4px dashed #c9cdbf; }
+  #result td:nth-child(2), #result td:last-child { font-family:var(--hand); font-size:16px; color:var(--pencil); }
+  #result td a { text-decoration:none; color:var(--accent-dark);
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='4' viewBox='0 0 24 4'%3E%3Cpath d='M0 2 Q3 0 6 2 T12 2 T18 2 T24 2' fill='none' stroke='%23a9bfac' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x left bottom/24px 4px; padding-bottom:3px; }
+  .total { display:inline-block; font-size:40px; padding:0 6px; background:linear-gradient(transparent 55%, #cfe0b9 55%, #cfe0b9 88%, transparent 88%); }
+  #result .muted { font-family:var(--hand); font-size:15px; }
+  #result .warnbox { position:relative; margin-top:22px !important; padding:16px 18px 14px; border:0; border-radius:2px;
+    background:#f7efc9; color:#5d5235; font-size:17px; transform:rotate(-0.8deg); box-shadow:2px 4px 8px rgba(80,70,40,.14); }
+  #result .warnbox::before { content:""; position:absolute; top:-10px; left:50%; width:80px; height:20px; margin-left:-40px;
+    background:var(--tape); transform:rotate(2deg); }
+  #result ul.msgs { list-style:none; padding-left:4px; }
+  #result ul.msgs li { font-family:var(--hand); font-size:17px; color:var(--pencil); padding-left:22px; position:relative; margin:4px 0; }
+  #result ul.msgs li::before { content:"✎"; position:absolute; left:0; color:var(--warn); }
+  details summary { font-family:var(--hand); font-size:15px; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/>
+    <feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+</svg>
 <header>
-  <h1>Fits</h1>
+  <h1>RoomWise</h1>
+  <svg class="dimline" viewBox="0 0 260 22" aria-hidden="true" fill="none" stroke="#506b58" stroke-width="1.4" stroke-linecap="round" filter="url(#rough)">
+    <path d="M3 4 V18 M257 4 V18 M4 11 H256 M4 11 l8 -4 M4 11 l8 4 M256 11 l-8 -4 M256 11 l-8 4"/>
+  </svg>
   <p>Tell us about your room. We'll plan a layout that actually fits.</p>
+  <svg class="header-doodle" viewBox="0 0 330 130" aria-hidden="true" fill="none" stroke="#3a4641" stroke-width="1.6"
+       stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+    <!-- floor line -->
+    <path d="M8 122 H322" stroke="#8f998f"/>
+    <!-- floor lamp -->
+    <path d="M40 122 H64 M52 122 V42 M36 42 L68 42 L60 16 L44 16 Z"/>
+    <path d="M42 40 l6 -20 M50 40 l4 -22 M58 40 l2 -20" stroke="#9aa79c" stroke-width="1"/>
+    <!-- sofa -->
+    <path d="M92 86 q0 -24 22 -24 h96 q22 0 22 24"/>
+    <path d="M86 86 h154 v22 h-154 z"/>
+    <path d="M86 86 q-10 0 -10 10 v12 h10 M240 86 q10 0 10 10 v12 h-10"/>
+    <path d="M162 64 v22 M96 108 v12 M230 108 v12"/>
+    <path d="M110 74 q14 -6 28 0 M184 74 q14 -6 28 0" stroke="#9aa79c" stroke-width="1"/>
+    <!-- plant -->
+    <path d="M278 122 l-6 -26 h28 l-6 26 z"/>
+    <path d="M286 96 q-18 -20 -6 -46 M286 96 q2 -30 18 -44 M286 96 q-28 -6 -34 -26 M286 96 q22 -8 30 -28"/>
+    <path d="M280 50 q-8 6 -2 14 M304 52 q8 6 2 14" stroke="#9aa79c" stroke-width="1"/>
+  </svg>
 </header>
 
 <main>
@@ -72,30 +224,32 @@
   <form id="form" class="card">
     <h2>Room</h2>
     <div class="row3">
-      <div><label>Width (ft, W→E)</label><input id="width" type="number" step="0.5" min="4" max="50" value="10"></div>
-      <div><label>Length (ft, S→N)</label><input id="length" type="number" step="0.5" min="4" max="50" value="10"></div>
-      <div><label>Ceiling (ft)</label><input id="ceiling" type="number" step="0.5" min="7" max="20" value="12"></div>
+      <div><label>Width (W→E)</label><div class="unit" data-unit="ft"><input id="width" type="number" step="0.5" min="4" max="50" value="10"></div></div>
+      <div><label>Length (S→N)</label><div class="unit" data-unit="ft"><input id="length" type="number" step="0.5" min="4" max="50" value="10"></div></div>
+      <div><label>Ceiling</label><div class="unit" data-unit="ft"><input id="ceiling" type="number" step="0.5" min="7" max="20" value="12"></div></div>
     </div>
 
     <h2>Door</h2>
     <div class="row3">
       <div><label>Wall</label><select id="doorWall"><option>south</option><option>north</option><option>west</option><option>east</option></select></div>
-      <div><label>From corner (in)</label><input id="doorOffset" type="number" min="0" value="6"></div>
-      <div><label>Width (in)</label><input id="doorWidth" type="number" min="24" max="72" value="32"></div>
+      <div><label>From corner</label><div class="unit" data-unit="in"><input id="doorOffset" type="number" min="0" value="6"></div></div>
+      <div><label>Width</label><div class="unit" data-unit="in"><input id="doorWidth" type="number" min="24" max="72" value="32"></div></div>
     </div>
 
     <h2>Window</h2>
-    <label class="checks"><label><input id="hasWindow" type="checkbox" checked> Room has a window</label></label>
-    <div class="row">
+    <label class="toggle"><input id="hasWindow" type="checkbox" checked> Room has a window</label>
+    <div class="row3">
       <div><label>Wall</label><select id="winWall"><option>north</option><option>south</option><option>west</option><option>east</option></select></div>
-      <div><label>From corner (in)</label><input id="winOffset" type="number" min="0" value="36"></div>
-      <div><label>Width (in)</label><input id="winWidth" type="number" min="12" value="48"></div>
-      <div><label>Sill height (in)</label><input id="winSill" type="number" min="0" value="30"></div>
+      <div><label>From corner</label><div class="unit" data-unit="in"><input id="winOffset" type="number" min="0" value="36"></div></div>
+      <div><label>Width</label><div class="unit" data-unit="in"><input id="winWidth" type="number" min="12" value="48"></div></div>
+    </div>
+    <div class="row3">
+      <div><label>Sill height</label><div class="unit" data-unit="in"><input id="winSill" type="number" min="0" value="30"></div></div>
     </div>
     <button type="button" class="ghost" id="previewBtn" style="margin-top:10px">Preview empty room</button>
 
     <h2>What do you want?</h2>
-    <div class="checks" id="wants"></div>
+    <div id="wants"></div>
 
     <label>Style</label>
     <input id="style" placeholder="e.g. warm mid-century, cozy, lots of wood">
@@ -103,14 +257,15 @@
     <input id="budget" type="number" min="0" step="50" value="2000">
 
     <h2>Furniture you already own (inches)</h2>
-    <table id="owned"><thead><tr><th>Name</th><th>Category</th><th>W</th><th>D</th><th>H</th><th></th></tr></thead><tbody></tbody></table>
+    <p class="empty-note" id="ownedEmpty">Nothing yet. Add pieces you're keeping and we'll design around them.</p>
+    <div id="owned"></div>
     <button type="button" class="ghost" id="addOwned" style="margin-top:6px">+ Add item</button>
 
     <label style="margin-top:12px">Anything else?</label>
     <textarea id="notes" rows="2" placeholder="e.g. couch should face the window"></textarea>
 
-    <button type="submit" class="primary" id="goBtn">Design my room</button>
-    <div class="spinner" id="spinner">Measuring, searching and test-fitting furniture… this can take a minute or two.</div>
+    <button type="submit" class="primary" id="goBtn"><span class="btn-fill"></span><span class="btn-label">Design my room</span></button>
+    <div class="spinner" id="spinner" aria-live="polite">This usually takes one to four minutes.</div>
   </form>
 
   <!-- ------------------------------------------------ output -->
@@ -128,21 +283,34 @@ const OWNED_CATS = CATEGORIES.concat(["desk","bed","other"]);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-// wanted categories checkboxes
-$("wants").innerHTML = CATEGORIES.map(c =>
-  `<label><input type="checkbox" value="${c}" ${DEFAULT_WANTS.includes(c) ? "checked" : ""}> ${c.replace("_"," ")}</label>`).join("");
+const LABELS = {sofa:"Sofa", armchair:"Armchair", ottoman:"Ottoman", coffee_table:"Coffee table", side_table:"Side table",
+                tv_stand:"TV stand", tv:"TV", bookshelf:"Bookshelf", floor_lamp:"Floor lamp", table_lamp:"Table lamp",
+                rug:"Rug", wall_art:"Wall art", desk:"Desk", bed:"Bed", other:"Other"};
+const GROUPS = [["Seating", ["sofa","armchair","ottoman"]], ["Tables", ["coffee_table","side_table"]],
+                ["Media", ["tv_stand","tv"]], ["Storage", ["bookshelf"]],
+                ["Lighting", ["floor_lamp","table_lamp"]], ["Decor", ["rug","wall_art"]]];
+
+// wanted categories as grouped chips (still checkboxes underneath)
+$("wants").innerHTML = GROUPS.map(([group, cats]) => `<div class="chip-group"><span class="chip-group-label">${group}</span>
+  <div class="chip-row">${cats.map(c => `<label class="chip"><input type="checkbox" value="${c}" ${DEFAULT_WANTS.includes(c) ? "checked" : ""}><span>${LABELS[c]}</span></label>`).join("")}</div></div>`).join("");
 
 // owned furniture rows
 function addOwnedRow() {
-  const tr = document.createElement("tr");
-  tr.innerHTML = `<td><input class="o-name" placeholder="Bookshelf"></td>
-    <td><select class="o-cat">${OWNED_CATS.map(c => `<option>${c}</option>`).join("")}</select></td>
-    <td><input class="o-w" type="number" min="1"></td><td><input class="o-d" type="number" min="1"></td>
-    <td><input class="o-h" type="number" min="1"></td>
-    <td><button type="button" class="ghost" title="Remove">×</button></td>`;
-  tr.querySelector("button").onclick = () => tr.remove();
-  $("owned").querySelector("tbody").appendChild(tr);
+  const row = document.createElement("div");
+  row.className = "owned-row";
+  row.innerHTML = `<input class="o-name" placeholder="Name, e.g. Bookshelf" aria-label="Name">
+    <select class="o-cat" aria-label="Category">${OWNED_CATS.map(c => `<option value="${c}">${LABELS[c] || c}</option>`).join("")}</select>
+    <button type="button" class="ghost remove" title="Remove" aria-label="Remove">×</button>
+    <div class="dims">
+      <div class="unit" data-unit="W"><input class="o-w" type="number" min="1" placeholder="in" aria-label="Width in inches"></div>
+      <div class="unit" data-unit="D"><input class="o-d" type="number" min="1" placeholder="in" aria-label="Depth in inches"></div>
+      <div class="unit" data-unit="H"><input class="o-h" type="number" min="1" placeholder="in" aria-label="Height in inches"></div>
+    </div>`;
+  row.querySelector(".remove").onclick = () => { row.remove(); syncOwned(); };
+  $("owned").appendChild(row);
+  syncOwned();
 }
+function syncOwned() { $("ownedEmpty").hidden = $("owned").children.length > 0; }
 $("addOwned").onclick = addOwnedRow;
 $("hasWindow").onchange = () => ["winWall","winOffset","winWidth","winSill"].forEach(id => $(id).disabled = !$("hasWindow").checked);
 
@@ -154,7 +322,7 @@ function room() {
 }
 
 function request() {
-  const owned = [...$("owned").querySelectorAll("tbody tr")].map(tr => ({
+  const owned = [...$("owned").querySelectorAll(".owned-row")].map(tr => ({
     name: tr.querySelector(".o-name").value.trim(), category: tr.querySelector(".o-cat").value,
     width_in: +tr.querySelector(".o-w").value, depth_in: +tr.querySelector(".o-d").value,
     height_in: +tr.querySelector(".o-h").value,
@@ -202,7 +370,8 @@ function render(d) {
 
   return `${banner}
   <div class="result-grid">
-    <div><img class="plan" src="${d.image}" alt="Proposed floor plan"></div>
+    <div><img class="plan" src="${d.image}" alt="Proposed floor plan">
+      <div class="titleblock">ROOMWISE · LAYOUT A · DRAWN BY AGENT</div></div>
     <div>
       <p>${esc(d.plan.summary)}</p>
       <table><thead><tr><th>Item</th><th>Category</th><th>Size</th><th>Price</th></tr></thead><tbody>${rows}</tbody></table>
@@ -216,9 +385,39 @@ function render(d) {
     <pre>${esc(JSON.stringify({plan:d.plan, rejections:d.rejections}, null, 2))}</pre></details>`;
 }
 
+// Loading button. The backend is one long request with no progress events, so the fill
+// eases toward ~95% over time and the label steps through the real stages by elapsed time.
+const STAGES = [[0, "Reading your room"], [6, "Searching the catalog"], [25, "Test-fitting layouts"],
+                [80, "Double-checking clearances"], [160, "Still fitting, almost there"]];
+let loadTimer = null;
+function fmtTime(s) { return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; }
+function startLoading() {
+  const b = $("goBtn"), fill = b.querySelector(".btn-fill"), label = b.querySelector(".btn-label");
+  b.disabled = true; b.classList.add("loading"); b.setAttribute("aria-busy", "true");
+  $("spinner").style.display = "block";
+  const t0 = performance.now();
+  const tick = () => {
+    const s = (performance.now() - t0) / 1000;
+    fill.style.width = (95 * (1 - Math.exp(-s / 70))).toFixed(1) + "%";
+    label.textContent = `${STAGES.filter(st => s >= st[0]).pop()[1]}… ${fmtTime(s)}`;
+  };
+  tick(); loadTimer = setInterval(tick, 250);
+}
+function stopLoading() {
+  const b = $("goBtn"), fill = b.querySelector(".btn-fill"), label = b.querySelector(".btn-label");
+  clearInterval(loadTimer);
+  fill.style.width = "100%";
+  setTimeout(() => {
+    fill.style.transition = "none"; fill.style.width = "0";
+    void fill.offsetWidth; fill.style.transition = "";
+    b.classList.remove("loading"); b.removeAttribute("aria-busy"); b.disabled = false;
+    label.textContent = "Design my room"; $("spinner").style.display = "none";
+  }, 450);
+}
+
 $("form").onsubmit = async ev => {
   ev.preventDefault();
-  $("goBtn").disabled = true; $("spinner").style.display = "block"; $("result").innerHTML = "";
+  startLoading(); $("result").innerHTML = "";
   try {
     const d = await post("/api/design", request());
     $("previewImg").style.display = "none";
@@ -226,7 +425,7 @@ $("form").onsubmit = async ev => {
   } catch (e) {
     $("result").innerHTML = `<div class="banner bad">Something went wrong: ${esc(e.message)}</div>`;
   } finally {
-    $("goBtn").disabled = false; $("spinner").style.display = "none";
+    stopLoading();
   }
 };
 

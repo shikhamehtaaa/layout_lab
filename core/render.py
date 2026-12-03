@@ -1,4 +1,9 @@
-"""Architectural-style floor plan rendering with matplotlib."""
+"""Architectural-style floor plan rendering with matplotlib.
+
+Text uses the same hand-drawn font as the web page (core/sketch_text.py).
+Furniture labels are placed LAST, after the axis limits are final, so they can be
+measured, wrapped, rotated and sized to fit inside each piece.
+"""
 from __future__ import annotations
 
 import math
@@ -11,6 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from .checker import Box  # noqa: E402
 from .models import Room  # noqa: E402
+from .sketch_text import hand_font, label_box  # noqa: E402
 
 
 INK = "#242424"
@@ -113,15 +119,18 @@ def _draw_door(ax, wall: str, offset: float, door_width: float,
 
 
 def _label(ax, b: Box, fontsize: float = 6.5) -> None:
+    """Queue a label; render_floor_plan draws them once the plot scale is final."""
     name = (b.label or b.category.replace("_", " ")).strip()
-    # Keep labels compact so long product names do not run into neighboring objects.
-    if len(name) > 24:
-        name = name[:22].rstrip() + "…"
-    ax.text(b.x + b.w / 2, b.y + b.d / 2, name,
-            ha="center", va="center", fontsize=fontsize, color=INK,
-            wrap=True, linespacing=1.0, zorder=20,
-            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.72,
-                  "pad": 1.0})
+    if not hasattr(ax, "_pending_labels"):
+        ax._pending_labels = []
+    ax._pending_labels.append((b, name, fontsize))
+
+
+def _place_labels(ax) -> None:
+    for b, name, fontsize in getattr(ax, "_pending_labels", []):
+        # The hand font runs small, so allow it to grow a bit beyond the old size.
+        label_box(ax, float(b.x), float(b.y), float(b.w), float(b.d), name,
+                  max_size=fontsize * 1.6, min_size=5.5, color=INK)
 
 
 def _draw_sofa(ax, b: Box) -> None:
@@ -223,7 +232,7 @@ def _dimension(ax, start, end, label: str, text_offset: float = 4.0) -> None:
                             "shrinkA": 0, "shrinkB": 0})
     mx, my = (start[0] + end[0]) / 2, (start[1] + end[1]) / 2
     ax.text(mx, my + text_offset, label, ha="center", va="bottom",
-            fontsize=9, color=INK,
+            fontproperties=hand_font(13), color=INK,
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
 
 
@@ -233,7 +242,7 @@ def _feet_inches(inches: float) -> str:
     if remainder == 12:
         feet += 1
         remainder = 0
-    return f"{feet}'-{remainder:02d}\\\""
+    return f"{feet}'-{remainder}\""
 
 
 def render_floor_plan(room: Room, boxes: list[Box], title: str = "Floor plan"):
@@ -262,13 +271,14 @@ def render_floor_plan(room: Room, boxes: list[Box], title: str = "Floor plan"):
     ax.annotate("", xy=(right_x, h), xytext=(right_x, 0),
                 arrowprops={"arrowstyle": "<->", "lw": 0.75, "color": INK})
     ax.text(right_x + 2.5, h / 2, _feet_inches(h), rotation=90,
-            ha="left", va="center", fontsize=9, color=INK,
+            ha="left", va="center", fontproperties=hand_font(13), color=INK,
             bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5})
 
     ax.set_xlim(-max(8, w * 0.08), right_x + max(8, w * 0.08))
     ax.set_ylim(-max(8, h * 0.08), top_y + max(8, h * 0.08))
     ax.set_aspect("equal", adjustable="box")
     ax.axis("off")
-    ax.set_title(title, fontsize=13, color=INK, pad=18, fontweight="normal")
+    ax.set_title(title, fontproperties=hand_font(20), color=INK, pad=18)
     fig.subplots_adjust(left=0.04, right=0.94, bottom=0.04, top=0.91)
+    _place_labels(ax)  # must come after limits, aspect and layout are final
     return fig
