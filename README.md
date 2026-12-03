@@ -4,6 +4,23 @@ RoomWise plans a furnished room layout that takes in user preferences to suggest
 
 **Deployed agent:** https://layout-lab-git-28381558149.europe-west1.run.app/#
 
+### Default inputs
+
+Every task starts from a freshly loaded page. These are the values the form starts with:
+
+| Section | Field | Default |
+|---|---|---|
+| Room | Width (W→E) / Length (S→N) / Ceiling | 10 ft / 10 ft / 12 ft |
+| Door | Wall / From corner / Width | south / 6 in / 32 in |
+| Window | Room has a window | checked |
+| | Wall / From corner / Width / Sill height | north / 36 in / 48 in / 30 in |
+| What do you want? | Selected | Sofa, Coffee table, TV stand, TV, Rug |
+| | Not selected | Armchair, Ottoman, Side table, Bookshelf, Floor lamp, Table lamp, Wall art |
+| Style | | empty |
+| Budget for new items | | $2,000 |
+| Furniture you already own | | none |
+| Anything else? | | empty |
+
 ## Tasks for the grader to try
 
 ### Task 1: Furnish a room
@@ -12,7 +29,13 @@ RoomWise plans a furnished room layout that takes in user preferences to suggest
 2. In **Style**, type `warm mid-century, cozy, lots of wood`.
 3. Click **Design my room**.
 
-**Expected:** A green "Layout fits!" banner, a floor plan with a sofa, coffee table, TV stand and rug, and an item table with estimated prices totaling $2,000 or less.
+**Expected:** 
+
+- A green **"Layout fits!"** banner.
+- A floor plan of the 10 × 10 ft room with a sofa, coffee table, TV stand and rug placed inside the walls,
+  with nothing overlapping, the door swing clear and the coffee table in front of the sofa.
+- An item table listing those items with size, an estimated price, and a link to the IKEA product page.
+- A total of $2,000 or less.
 
 ### Task 2: Design around furniture you own
 **Steps**
@@ -21,7 +44,7 @@ RoomWise plans a furnished room layout that takes in user preferences to suggest
 3. Untick `sofa` under "What do you want?".
 4. Set **Budget** to `1500` and click **Design my room**.
 
-**Expected:** The floor plan includes the "Grey sofa", it shows as `owned` in the item table, and the new items total $1,500 or less.
+
 
 ### Task 3: Guardrails block bad input
 **Steps**
