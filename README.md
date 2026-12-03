@@ -1,6 +1,6 @@
 # RoomWise: A Room Layout Agent
 
-RoomWise plans a furnished room layout that takes in user preferences to suggest and arrange furniture in a feasible plan. You input your room's size, furniture you already own, desired furniture items, style, and a budget. A designer agent searches an IKEA furniture catalog to find the best matches, programmatically tests out placements for each piece on a floor plan, and verifies the layout with a deterministic fit checker that tests for overlaps, blocked doors, and logical spacing. Every plan is re-checked by an output guardrail before you see it, and rejected plans are sent back to the agent to fix. You receive a floor plan image, a shopping list with links and estimated prices, and any warnings to bear in mind.
+RoomWise plans a furnished room layout that takes in user preferences to suggest and arrange furniture in a feasible plan. You input your room's size, furniture you already own, desired furniture items, style, and a budget. A designer agent searches an IKEA furniture catalog to find the best matches, programmatically tests out placements for each piece on a floor plan, and verifies the layout with a deterministic fit checker that tests for overlaps, blocked doors, and logical spacing. Every plan is re-checked by an output guardrail before you see it, and rejected plans are sent back to the agent to fix. You receive a floor plan image, a shopping list with links and estimated prices, and any warnings to keep in mind.
 
 **Deployed agent:** https://layout-lab-git-28381558149.europe-west1.run.app/#
 
