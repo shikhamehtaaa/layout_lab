@@ -30,8 +30,7 @@ Every task starts from a freshly loaded page. These are the values the form star
 3. Click **Design my room**.
 
 **Expected:** 
-
-- A green **"Layout fits!"** banner.
+- A green "Layout fits!" banner.
 - A floor plan of the 10 × 10 ft room with a sofa, coffee table, TV stand and rug placed inside the walls,
   with nothing overlapping, the door swing clear and the coffee table in front of the sofa.
 - An item table listing those items with size, an estimated price, and a link to the IKEA product page.
@@ -41,17 +40,24 @@ Every task starts from a freshly loaded page. These are the values the form star
 **Steps**
 1. Reload the page.
 2. Click **+ Add item** under "Furniture you already own" and enter Name `Grey sofa`, Category `sofa`, W `84`, D `36`, H `34`.
-3. Untick `sofa` under "What do you want?".
-4. Set **Budget** to `1500` and click **Design my room**.
+3. Under **What do you want? → Seating**, click **Sofa** to deselect it (it changes from ✓ to +).
+4. Set **Budget for new items** to `1500`.
+5. Click **Design my room**.
 
-
+**Expected**
+- A green "Layout fits!" banner.
+- The floor plan includes a piece labeled "Grey sofa" and the other pieces are arranged around it.
+- In the item table, Grey sofa shows "owned" instead of a price.
+- New items have a total $1,500 or less because the owned sofa isn't included.
 
 ### Task 3: Guardrails block bad input
 **Steps**
 1. Reload the page. Set the door's **From corner (in)** to `100` and click **Design my room**.
 2. Reload the page. Click **+ Add item** under "Furniture you already own" and enter Name `Couch`, Category `sofa`, W `200`, D `36`, H `34`. Click **Design my room**.
 
-**Expected:** Step 1 shows a red "Please fix these first" message that the door runs past the end of the wall. Step 2 shows a red "Please fix these first" message that the couch is longer than the room. Neither produces a floor plan.
+**Expected**
+1. A red "Please fix these first" message: "The door on the south wall runs past the end of the wall."
+2. A red "Please fix these first" message: "Your Couch is longer than the room itself."
 
 ## Concepts used
 
