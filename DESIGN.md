@@ -22,7 +22,7 @@ The current test cases pass if the budget was met, owned items were placed, user
 
 ## 4. Token cost
 
-Because we set our google cloud location to global and based on our small evaluation set summary, we found that, on average, we have 201, 951 input tokens and 10, 658 output tokens and Google prices roughly $0.75 per 1 million input tokens and $3.75 per 1 million output tokens. So, we found our cost to be about $0.19 per task
+Because we set our google cloud location to global and based on our small evaluation set summary, we found that, on average, we have 201, 951 input tokens and 10, 658 output tokens and Google prices roughly $0.75 per 1 million input tokens and $3.75 per 1 million output tokens. So, we found our cost to be about $0.19 per task.
 
 ## 5. Metrics
 
