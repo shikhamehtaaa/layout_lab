@@ -176,9 +176,10 @@ function render(d) {
   if (d.blocked_reason) return `<div class="banner bad">I can only help with furnishing a room. (${esc(d.blocked_reason)})</div>`;
   if (!d.plan) return `<div class="banner bad">The agent didn't return a usable plan. Try again.</div>`;
 
-  const banner = d.ok
+  const timeNote = d.timed_out ? `<div class="banner warnbox">Stopped at the time limit, so this is the best layout found so far.</div>` : "";
+  const banner = timeNote + (d.ok
     ? `<div class="banner ok">Layout fits! Passed the fit check in round ${d.rounds}.</div>`
-    : `<div class="banner bad">Couldn't find a layout that passes every check. Showing the closest attempt.${list(d.errors)}</div>`;
+    : `<div class="banner bad">Couldn't find a layout that passes every check. Showing the closest attempt.${list(d.errors)}</div>`);
   const rows = (d.items || []).map(it => `<tr><td>${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.name)}</a>` : esc(it.name)}</td>
       <td>${esc(it.category.replace("_"," "))}</td><td>${esc(it.size)}</td><td>${esc(money(it))}</td></tr>`).join("");
   const estimated = (d.items || []).some(i => i.price_estimated);

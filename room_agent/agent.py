@@ -23,9 +23,18 @@ from core.guardrails import classify_request
 from core.models import DesignPlan
 
 from .prompts import DESIGNER_PROMPT, FORMATTER_PROMPT
-from .tools import check_layout, get_room_brief, search_catalog
+from .tools import check_layout, get_room_brief, search_catalog, try_arrangement
 
 MODEL = os.getenv("MODEL", "gemini-3.8-flash")
+# Less "thinking" per call = much faster agent loop. Set to "" to use the model default.
+THINKING_LEVEL = os.getenv("DESIGNER_THINKING_LEVEL", "low").strip().upper()
+
+
+def _gen_config():
+    if not THINKING_LEVEL:
+        return None
+    return types.GenerateContentConfig(
+        thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel(THINKING_LEVEL)))
 
 
 def input_guardrail(callback_context: CallbackContext, llm_request: LlmRequest) -> Optional[LlmResponse]:
@@ -38,7 +47,7 @@ def input_guardrail(callback_context: CallbackContext, llm_request: LlmRequest) 
     text = f"{state.get('style', '')}\n{state.get('notes', '')}".strip()
     if not text:
         return None
-    verdict = classify_request(text)
+    verdict = classify_request(text, state.get("wants", []))
     if verdict.allowed:
         return None
     state["blocked"] = verdict.reason
@@ -60,7 +69,8 @@ designer = LlmAgent(
     model=MODEL,
     description="Searches the catalog, places furniture and checks the fit.",
     instruction=DESIGNER_PROMPT,
-    tools=[get_room_brief, search_catalog, check_layout],
+    tools=[get_room_brief, search_catalog, try_arrangement, check_layout],
+    generate_content_config=_gen_config(),
     before_model_callback=input_guardrail,
     output_key="draft",
 )
@@ -73,6 +83,7 @@ formatter = LlmAgent(
     output_schema=DesignPlan,
     output_key="plan",
     include_contents="none",
+    generate_content_config=_gen_config(),
     before_agent_callback=skip_if_blocked,
 )
 

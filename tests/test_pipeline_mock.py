@@ -58,7 +58,7 @@ def test_pipeline_retries_until_fit(monkeypatch):
     FakeLlm.calls = 0
     monkeypatch.setattr(agent_mod.designer, "model", fake)
     monkeypatch.setattr(agent_mod.formatter, "model", fake)
-    monkeypatch.setattr(agent_mod, "classify_request", lambda t: GuardrailVerdict(allowed=True, reason=""))
+    monkeypatch.setattr(agent_mod, "classify_request", lambda t, w=None: GuardrailVerdict(allowed=True, reason=""))
 
     req = DesignRequest(room=Room(width_in=120, length_in=120, ceiling_in=144,
                                   openings=[Opening(kind="door", wall="south", offset_in=6, width_in=32)]),
@@ -74,7 +74,7 @@ def test_input_guardrail_blocks(monkeypatch):
     monkeypatch.setattr(agent_mod.designer, "model", fake)
     monkeypatch.setattr(agent_mod.formatter, "model", fake)
     monkeypatch.setattr(agent_mod, "classify_request",
-                        lambda t: GuardrailVerdict(allowed=False, reason="off-topic"))
+                        lambda t, w=None: GuardrailVerdict(allowed=False, reason="off-topic"))
     req = DesignRequest(room=Room(width_in=120, length_in=120, ceiling_in=144),
                         notes="write my essay")
     result = asyncio.run(pipeline.design_room(req))

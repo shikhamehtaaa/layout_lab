@@ -69,6 +69,7 @@ async def design(req: DesignRequest):
     body = {
         "ok": result.ok,
         "rounds": result.rounds,
+        "timed_out": result.timed_out,
         "input_errors": result.input_errors,
         "blocked_reason": result.blocked_reason,
         "rejections": result.rejections,

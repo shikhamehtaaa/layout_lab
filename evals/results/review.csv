@@ -1,0 +1,13 @@
+id,attempt,expect,image,sensible (y/n),matches (y/n),notes
+01-square-10x10,1,fit,plans/01-square-10x10_1.png,,,
+02-tiny-studio,1,fit,plans/02-tiny-studio_1.png,,,
+03-narrow-long,1,fit,plans/03-narrow-long_1.png,,,
+04-large-open,1,fit,plans/04-large-open_1.png,,,
+05-owned-bookshelf-chair,1,fit,plans/05-owned-bookshelf-chair_1.png,,,
+06-owned-desk-by-window,1,fit,plans/06-owned-desk-by-window_1.png,,,
+07-budget-too-low,1,partial,plans/07-budget-too-low_1.png,,,
+09-too-much-stuff,1,partial,plans/09-too-much-stuff_1.png,,,
+10-high-ceiling,1,fit,plans/10-high-ceiling_1.png,,,
+11-dont-block-window,1,fit,plans/11-dont-block-window_1.png,,,
+12-door-east-two-windows,1,fit,plans/12-door-east-two-windows_1.png,,,
+13-dark-leather,1,fit,plans/13-dark-leather_1.png,,,
